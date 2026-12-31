@@ -372,7 +372,8 @@ async def start(client, message):
             try:
                 grp_id = int(grp_id)
                 settings = await get_settings(grp_id)
-                if (IS_VERIFY or settings.get("is_verify", False)) and daily_file_count >= 3:
+                # Verification is disabled globally; force-subscription remains enforced above.
+                if False and (IS_VERIFY or settings.get("is_verify", False)) and daily_file_count >= 3:
                     if not verified_today:
                         verify_id = ''.join(random.choices(string.ascii_uppercase + string.digits, k=7))
                         await db.create_verify_id(user_id, verify_id)
