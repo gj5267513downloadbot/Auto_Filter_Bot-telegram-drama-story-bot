@@ -80,7 +80,7 @@ async def give_filter(client, message):
         )
 
 
-@Client.on_message(filters.private & filters.text & filters.incoming & ~filters.regex(r"^/") & ~filters.regex(r"(https?://)?(t\\.me|telegram\\.me|telegram\\.dog)/") & ~filters.user(ADMINS))
+@Client.on_message(filters.private & filters.text & filters.incoming & ~filters.regex(r"^/") & ~filters.regex(r"(https?://)?(t\\.me|telegram\\.me|telegram\\.dog)/") & ~filters.user(ADMINS), group=-1)
 async def pm_text(client, message):
     content = message.text or ""
     if content.startswith("#"):
