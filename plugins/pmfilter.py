@@ -1764,6 +1764,16 @@ async def auto_filter(client, msg, spoll=False):
         return
     except Exception as e:
         logger.exception("Error in auto_filter: %s", e)
+        # Do not leave Prime users stuck on the temporary "searching" message.
+        # Surface a clear retry message when a database or delivery error occurs.
+        try:
+            error_text = "⚠️ Search abhi complete nahi ho paaya. Kripya thodi der baad dobara try karein."
+            if m:
+                await m.edit_text(error_text)
+            elif not spoll:
+                await msg.reply_text(error_text)
+        except Exception:
+            logger.exception("Could not send the auto-filter error response")
         return
 
 async def ai_spell_check(chat_id, wrong_name):
