@@ -8,6 +8,7 @@ from info import (
     USE_CAPTION_FILTER, PROTECT_CONTENT
 )
 from database.users_chats_db import db
+from utils import temp
 
 logger = logging.getLogger(__name__)
 PAGE_SIZE = 10
@@ -55,7 +56,7 @@ async def admin_panel(client, message):
 
 
 @Client.on_callback_query(
-    filters.regex(r"^admin_(stats|users_[0-9]+|premium|commands|system|back|command_.*)$")
+    filters.regex(r"^admin_(stats|users_[0-9]+|premium|commands|system|back|command_.*|toggle_protect_content)$")
     & filters.user(ADMINS)
 )
 async def admin_panel_callbacks(client, query):
@@ -75,6 +76,7 @@ async def admin_panel_callbacks(client, query):
         def status(value):
             return "ON ✅" if value else "OFF ❌"
 
+        protect_content = await db.get_bot_setting(temp.ME, "protect_content", PROTECT_CONTENT)
         settings_text = (
             "<b>⚙️ SYSTEM SETTINGS</b>\n\n"
             f"Maintenance: <b>{status(MAINTENANCE)}</b>\n"
@@ -87,10 +89,36 @@ async def admin_panel_callbacks(client, query):
             f"Premium Stream: <b>{status(PREMIUM_STREAM_MODE)}</b>\n"
             f"Spell Check: <b>{status(SPELL_CHECK_REPLY)}</b>\n"
             f"Caption Filter: <b>{status(USE_CAPTION_FILTER)}</b>\n"
-            f"Protect Content: <b>{status(PROTECT_CONTENT)}</b>\n\n"
-            "<i>Ye current runtime configuration hai; yahan se values change nahi hoti.</i>"
+            f"Restrict Saving Content: <b>{status(protect_content)}</b>"
         )
-        return await query.message.edit_text(settings_text, reply_markup=_back_markup())
+        buttons = InlineKeyboardMarkup([
+            [InlineKeyboardButton(
+                "🔒 Turn OFF Restrict Saving" if protect_content else "🔒 Turn ON Restrict Saving",
+                callback_data="admin_toggle_protect_content"
+            )],
+            [InlineKeyboardButton("⬅️ Back", callback_data="admin_back")]
+        ])
+        return await query.message.edit_text(settings_text, reply_markup=buttons)
+
+    if data == "admin_toggle_protect_content":
+        current = await db.get_bot_setting(temp.ME, "protect_content", PROTECT_CONTENT)
+        updated = not bool(current)
+        await db.update_bot_setting(temp.ME, "protect_content", updated)
+        status_text = "ON ✅" if updated else "OFF ❌"
+        settings_text = (
+            "<b>⚙️ SYSTEM SETTINGS</b>\n\n"
+            f"Restrict Saving Content: <b>{status_text}</b>\n\n"
+            "Setting saved successfully. It applies to new file deliveries."
+        )
+        buttons = InlineKeyboardMarkup([
+            [InlineKeyboardButton(
+                "🔒 Turn OFF Restrict Saving" if updated else "🔒 Turn ON Restrict Saving",
+                callback_data="admin_toggle_protect_content"
+            )],
+            [InlineKeyboardButton("⬅️ Back", callback_data="admin_back")]
+        ])
+        await query.message.edit_text(settings_text, reply_markup=buttons)
+        return await query.answer("Restrict Saving Content updated.")
 
     if data == "admin_stats":
         total_users = await db.total_users_count()
