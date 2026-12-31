@@ -89,7 +89,7 @@ async def pm_text(client, message):
         "Aap jis Drama ya Story ko dekhna chahte hain, ho sakta hai woh hamare channel par available ho.\n\n"
         "Ek baar hamara channel check kar lijiye.",
         reply_markup=InlineKeyboardMarkup([[
-            InlineKeyboardButton("✧ JOIN MAIN CHANNEL ✧", url="https://t.me/KukuTvShowStoryTvShowQuickTV")
+            InlineKeyboardButton("✧ JOIN MAIN CHANNEL ✧", url="https://t.me/KukuTvShowStoryTvShowQuickTV", style=enums.ButtonStyle.DANGER)
         ]])
     )
 
@@ -100,7 +100,7 @@ async def pm_media_request(client, message):
         "Aap jis Drama ya Story ki file dhoondh rahe hain, ho sakta hai woh hamare channel par mil jaaye.\n\n"
         "Ek baar hamara channel check kar lijiye.",
         reply_markup=InlineKeyboardMarkup([[
-            InlineKeyboardButton("✧ JOIN MAIN CHANNEL ✧", url="https://t.me/KukuTvShowStoryTvShowQuickTV")
+            InlineKeyboardButton("✧ JOIN MAIN CHANNEL ✧", url="https://t.me/KukuTvShowStoryTvShowQuickTV", style=enums.ButtonStyle.DANGER)
         ]])
     )
 
