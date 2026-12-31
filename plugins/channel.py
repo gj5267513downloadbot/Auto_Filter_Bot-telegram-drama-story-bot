@@ -586,14 +586,16 @@ async def update_movie_message(client, base_name):
             ],
             [
                 InlineKeyboardButton(
-                    '𝗛ᴏᴡ 𝗧ᴏ 𝗗ᴏᴡɴʟᴏᴀᴅ',
-                    url='https://t.me/verify_kaise_kare_storyTV/3'
+                    'ʜᴏᴡ ᴛᴏ ᴅᴏᴡɴʟᴏᴀᴅ',
+                    url='https://t.me/verify_kaise_kare_storyTV/3',
+                    style=enums.ButtonStyle.SUCCESS
                 )
             ],
             [
                 InlineKeyboardButton(
-                    '𝗝ᴏɪɴ 𝗨ᴘᴅᴀᴛᴇ 𝗖ʜᴀɴɴᴇʟ',
-                    url='https://t.me/Story_TV_Shows_Free'
+                    'ᴊᴏɪɴ ᴜᴘᴅᴀᴛᴇ ᴄʜᴀɴɴᴇʟ',
+                    url='https://t.me/Story_TV_Shows_Free',
+                    style=enums.ButtonStyle.PRIMARY
                 )
             ]
         ])
