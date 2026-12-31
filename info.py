@@ -68,6 +68,8 @@ INDEX_REQ_CHANNEL = int(environ.get('INDEX_REQ_CHANNEL', -1005726609370))
 auth_req_channels = environ.get("AUTH_REQ_CHANNELS", "-1006011665093")
 auth_channels = environ.get("AUTH_CHANNELS", "ID: -100")
 AUTH_REQ_CHANNELS = [int(ch) for ch in auth_req_channels.split() if ch and id_pattern.match(ch)]
+# Main public Drama/Story channel used for automatic update posts.
+MOVIE_UPDATE_CHANNEL = int(environ.get("MOVIE_UPDATE_CHANNEL", "-1006011665093"))
 AUTH_CHANNELS = [int(ch) for ch in auth_channels.split() if ch and id_pattern.match(ch)]
 
 # User Access Lists
