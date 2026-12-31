@@ -85,6 +85,10 @@ async def pm_text(client, message):
     content = message.text or ""
     if content.startswith("#"):
         return
+    # Prime users retain private text search even when public search is disabled.
+    if await db.has_premium_access(message.from_user.id):
+        await auto_filter(client, message)
+        return
     await message.reply_text(
         "Aap jis Drama ya Story ko dekhna chahte hain, ho sakta hai woh hamare channel par available ho.\n\n"
         "Ek baar hamara channel check kar lijiye.",
