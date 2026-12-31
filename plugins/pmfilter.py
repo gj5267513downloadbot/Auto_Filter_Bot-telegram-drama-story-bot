@@ -86,8 +86,8 @@ async def pm_text(client, message):
     if content.startswith("#"):
         return
     await message.reply_text(
-        "🔎 <b>Bot par movie/file search ab available nahi hai.</b>\n\n"
-        "Movie aur series updates ke liye hamare main channel par visit karein.",
+        "Aap jis Drama ya Story ko dekhna chahte hain, ho sakta hai woh hamare channel par available ho.\n\n"
+        "Ek baar hamara channel check kar lijiye.",
         reply_markup=InlineKeyboardMarkup([[
             InlineKeyboardButton("✧ JOIN MAIN CHANNEL ✧", url="https://t.me/KukuTvShowStoryTvShowQuickTV")
         ]])
@@ -97,8 +97,8 @@ async def pm_text(client, message):
 @Client.on_message(filters.private & filters.media & filters.incoming & ~filters.user(ADMINS))
 async def pm_media_request(client, message):
     await message.reply_text(
-        "📢 <b>File requests yahan process nahi hoti.</b>\n\n"
-        "Movie aur series updates ke liye hamare main channel par visit karein.",
+        "Aap jis Drama ya Story ki file dhoondh rahe hain, ho sakta hai woh hamare channel par mil jaaye.\n\n"
+        "Ek baar hamara channel check kar lijiye.",
         reply_markup=InlineKeyboardMarkup([[
             InlineKeyboardButton("✧ JOIN MAIN CHANNEL ✧", url="https://t.me/KukuTvShowStoryTvShowQuickTV")
         ]])
