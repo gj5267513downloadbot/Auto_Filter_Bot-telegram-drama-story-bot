@@ -90,8 +90,8 @@ async def pm_text(client, message):
         await auto_filter(client, message)
         return
     await message.reply_text(
-        "Aap jis Drama ya Story ko dekhna chahte hain, ho sakta hai woh hamare channel par available ho.\n\n"
-        "Ek baar hamara channel check kar lijiye.",
+        "<b>Aᴀᴘ ᴊɪꜱ Dʀᴀᴍᴀ ʏᴀ Sᴛᴏʀʏ ᴋᴏ ᴅᴇᴋʜɴᴀ ᴄʜᴀʜᴛᴇ ʜᴀɪɴ, ʜᴏ ꜱᴀᴋᴛᴀ ʜᴀɪ ᴡᴏ ʜᴀᴍᴀʀᴇ ᴄʜᴀɴɴᴇʟ ᴘᴀʀ ᴀᴠᴀɪʟᴀʙʟᴇ ʜᴏ.\n\n"
+        "Eᴋ ʙᴀᴀʀ ʜᴀᴍᴀʀᴀ ᴄʜᴀɴɴᴇʟ ᴄʜᴇᴄᴋ ᴋᴀʀ ʟɪᴊɪʏᴇ.</b>",
         reply_markup=InlineKeyboardMarkup([[
             InlineKeyboardButton("✧ JOIN MAIN CHANNEL ✧", url="https://t.me/KukuTvShowStoryTvShowQuickTV", style=enums.ButtonStyle.DANGER)
         ]])
