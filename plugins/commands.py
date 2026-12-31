@@ -44,25 +44,8 @@ async def check_prime_download_quota(client, user_id: int):
 
 
 async def notify_daily_file_status(client, user_id: int):
-    count = await db.increment_daily_file_count(user_id)
-    if count <= 3:
-        remaining = 3 - count
-        text = (
-            f"🎁 ꜰʀᴇᴇ ꜰɪʟᴇ {count}/3 — ɴᴏ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ɴᴇᴇᴅᴇᴅ!\n"
-            f"{remaining} ꜰʀᴇᴇ ꜰɪʟᴇ(s) ʟᴇꜰᴛ ʙᴇꜰᴏʀᴇ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ꜱᴛᴀʀᴛꜱ."
-        )
-    elif count < 7:
-        remaining = 7 - count
-        text = (
-            f"🎁 ꜰʀᴇᴇ ꜰɪʟᴇ {count}/7 — ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴄᴏᴍᴘʟᴇᴛᴇ!\n"
-            f"{remaining} ꜰɪʟᴇ(s) ʟᴇꜰᴛ ᴛᴏᴅᴀʏ."
-        )
-    else:
-        text = (
-            "🎁 ꜰʀᴇᴇ ꜰɪʟᴇ 7/7 — ᴛᴏᴅᴀʏ'ꜱ ʟɪᴍɪᴛ ᴄᴏᴍᴘʟᴇᴛᴇ!\n"
-            "ɴᴇxᴛ ғʀᴇᴇ ғɪʟᴇꜱ ᴡɪʟʟ ʙᴇ ᴀᴠᴀɪʟᴀʙʟᴇ ᴛᴏᴍᴏʀʀᴏᴡ."
-        )
-    await client.send_message(chat_id=user_id, text=text)
+    # Free daily file caps and their status notifications are disabled.
+    return
 
 
 @Client.on_message(filters.command("start") & filters.incoming)
@@ -360,15 +343,10 @@ async def start(client, message):
             return
 
         protect_content = await db.get_bot_setting(temp.ME, "protect_content", PROTECT_CONTENT)
+        # Free-user daily file limit is disabled. Force-subscription remains enforced above.
         daily_file_count = 0
         verified_today = False
         if not is_premium:
-            daily_file_count = await db.get_daily_file_count(user_id)
-            verified_today = await db.is_daily_verified_today(user_id)
-            if daily_file_count >= 7:
-                return await message.reply_text(
-                    "🎁 ᴀᴀᴊ ᴋɪ 7/7 ꜰʀᴇᴇ ꜰɪʟᴇ ʟɪᴍɪᴛ ᴘᴜʀɪ ʜᴏ ɢᴀʏɪ ʜᴀɪ.\nᴋʀɪᴘʏᴀ ᴋᴀʟ ᴅᴏʙᴀʀᴀ ᴛʀʏ ᴋᴀʀᴇɪɴ."
-                )
             try:
                 grp_id = int(grp_id)
                 settings = await get_settings(grp_id)
@@ -423,11 +401,7 @@ async def start(client, message):
                 files = temp.GETALL.get(file_id)
                 if not files:
                     return await message.reply('<b><i>ɴᴏ ꜱᴜᴄʜ ꜰɪʟᴇ ᴇxɪꜱᴛꜱ !</b></i>')
-                if not is_premium:
-                    remaining_slots = max(0, (7 if verified_today else 3) - await db.get_daily_file_count(user_id))
-                    files = files[:remaining_slots]
-                    if not files:
-                        return await message.reply_text("🎁 ᴀᴀᴊ ᴋɪ 7/7 ꜰʀᴇᴇ ꜰɪʟᴇ ʟɪᴍɪᴛ ᴘᴜʀɪ ʜᴏ ɢᴀʏɪ ʜᴀɪ. ᴋᴀʟ ᴅᴏʙᴀʀᴀ ᴛʀʏ ᴋᴀʀᴇɪɴ.")
+                # Free users can receive the complete available file list.
                 send_allfiles = []
                 cover = None
                 for file in files:
