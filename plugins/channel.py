@@ -481,13 +481,27 @@ async def send_movie_update(client, base_name):
             # runs auto_filter and presents the available file/quality list.
             target_link = f"https://t.me/{temp.U_NAME}?start=getfile-{base_name.replace(' ', '-')}"
             watch_link = await get_shortlink(target_link, 0)
-            buttons = InlineKeyboardMarkup([[
-                InlineKeyboardButton(
-                    '▶️ ᴡᴀᴛᴄʜ / ᴅᴏᴡɴʟᴏᴀᴅ',
-                    url=watch_link,
-                    style=enums.ButtonStyle.DANGER
-                )
-            ]])
+            buttons = InlineKeyboardMarkup([
+                [
+                    InlineKeyboardButton(
+                        '▶️ ᴡᴀᴛᴄʜ / ᴅᴏᴡɴʟᴏᴀᴅ',
+                        url=watch_link,
+                        style=enums.ButtonStyle.DANGER
+                    )
+                ],
+                [
+                    InlineKeyboardButton(
+                        '𝗛ᴏᴡ 𝗧ᴏ 𝗗ᴏᴡɴʟᴏᴀᴅ',
+                        url='https://t.me/verify_kaise_kare_storyTV/3'
+                    )
+                ],
+                [
+                    InlineKeyboardButton(
+                        '𝗝ᴏɪɴ 𝗨ᴘᴅᴀᴛᴇ 𝗖ʜᴀɴɴᴇʟ',
+                        url='https://t.me/Story_TV_Shows_Free'
+                    )
+                ]
+            ])
             # New uploads require the poster uploaded manually after the movie.
             # Existing legacy records keep their previous TMDB/IMDb poster behavior.
             if movie_doc.get("manual_poster_required") and PHOTO_UPLOAD_ENABLED:
@@ -562,13 +576,27 @@ async def update_movie_message(client, base_name):
         # Keep edited posts on the same Arolink -> movie file-list flow.
         target_link = f"https://t.me/{temp.U_NAME}?start=getfile-{base_name.replace(' ', '-')}"
         watch_link = await get_shortlink(target_link, 0)
-        buttons = InlineKeyboardMarkup([[
-            InlineKeyboardButton(
-                '▶️ ᴡᴀᴛᴄʜ / ᴅᴏᴡɴʟᴏᴀᴅ',
-                url=watch_link,
-                style=enums.ButtonStyle.DANGER
-            )
-        ]])
+        buttons = InlineKeyboardMarkup([
+            [
+                InlineKeyboardButton(
+                    '▶️ ᴡᴀᴛᴄʜ / ᴅᴏᴡɴʟᴏᴀᴅ',
+                    url=watch_link,
+                    style=enums.ButtonStyle.DANGER
+                )
+            ],
+            [
+                InlineKeyboardButton(
+                    '𝗛ᴏᴡ 𝗧ᴏ 𝗗ᴏᴡɴʟᴏᴀᴅ',
+                    url='https://t.me/verify_kaise_kare_storyTV/3'
+                )
+            ],
+            [
+                InlineKeyboardButton(
+                    '𝗝ᴏɪɴ 𝗨ᴘᴅᴀᴛᴇ 𝗖ʜᴀɴɴᴇʟ',
+                    url='https://t.me/Story_TV_Shows_Free'
+                )
+            ]
+        ])
 
         message_id = movie_doc.get("message_id")
         is_photo = movie_doc.get("is_photo", False)
