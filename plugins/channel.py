@@ -14,7 +14,7 @@ from info import CHANNELS, LINK_PREVIEW, ABOVE_PREVIEW, BAD_WORDS, LANDSCAPE_POS
 from Script import script
 from database.ia_filterdb import save_file
 from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton, LinkPreviewOptions
-from utils import temp
+from utils import temp, get_shortlink
 from pymongo.errors import PyMongoError, DuplicateKeyError
 from pyrogram.errors import MessageIdInvalid, MessageNotModified, FloodWait
 from typing import Optional, Tuple
@@ -476,10 +476,15 @@ async def send_movie_update(client, base_name):
                 return None
 
             text = generate_movie_message(movie_doc, base_name)
+            # Route channel visitors through the configured Arolink shortener.
+            # The destination opens this movie's existing getfile deep-link, which
+            # runs auto_filter and presents the available file/quality list.
+            target_link = f"https://t.me/{temp.U_NAME}?start=getfile-{base_name.replace(' ', '-')}"
+            watch_link = await get_shortlink(target_link, 0)
             buttons = InlineKeyboardMarkup([[
                 InlineKeyboardButton(
                     '▶️ ᴡᴀᴛᴄʜ / ᴅᴏᴡɴʟᴏᴀᴅ',
-                    url=f"https://t.me/{temp.U_NAME}?start=getfile-{base_name.replace(' ', '-')}",
+                    url=watch_link,
                     style=enums.ButtonStyle.DANGER
                 )
             ]])
@@ -554,11 +559,14 @@ async def update_movie_message(client, base_name):
             return
 
         text = generate_movie_message(movie_doc, base_name)
+        # Keep edited posts on the same Arolink -> movie file-list flow.
+        target_link = f"https://t.me/{temp.U_NAME}?start=getfile-{base_name.replace(' ', '-')}"
+        watch_link = await get_shortlink(target_link, 0)
         buttons = InlineKeyboardMarkup([[
             InlineKeyboardButton(
                 '▶️ ᴡᴀᴛᴄʜ / ᴅᴏᴡɴʟᴏᴀᴅ',
-                url=f"https://t.me/{temp.U_NAME}?start=getfile-{base_name.replace(' ', '-')}",
-                    style=enums.ButtonStyle.DANGER
+                url=watch_link,
+                style=enums.ButtonStyle.DANGER
             )
         ]])
 
