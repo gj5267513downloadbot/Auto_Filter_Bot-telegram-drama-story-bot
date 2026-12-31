@@ -358,6 +358,7 @@ async def start(client, message):
 
         user_id = m.from_user.id
         is_premium = await db.has_premium_access(user_id)
+        protect_content = await db.get_bot_setting(temp.ME, "protect_content", PROTECT_CONTENT)
         daily_file_count = 0
         verified_today = False
         if not is_premium:
@@ -454,7 +455,7 @@ async def start(client, message):
                             video=file_id,
                             caption=f_caption,
                             video_cover=cover,
-                            protect_content=not is_premium,
+                            protect_content=protect_content,
                             reply_markup=InlineKeyboardMarkup(btn)
                         )
                     else:
@@ -462,7 +463,7 @@ async def start(client, message):
                             chat_id=message.from_user.id,
                             file_id=file_id,
                             caption=f_caption,
-                            protect_content=not is_premium,
+                            protect_content=protect_content,
                             reply_markup=InlineKeyboardMarkup(btn)
                         )
                     send_allfiles.append(msg)
@@ -501,14 +502,14 @@ async def start(client, message):
                         chat_id=message.from_user.id,
                         video=file_id,
                         video_cover=cover,
-                        protect_content=not is_premium,
+                        protect_content=protect_content,
                         reply_markup=InlineKeyboardMarkup(btn)
                     )
                 else:
                     msg = await client.send_cached_media(
                         chat_id=message.from_user.id,
                         file_id=file_id,
-                        protect_content=not is_premium,
+                        protect_content=protect_content,
                         reply_markup=InlineKeyboardMarkup(btn)
                     )
 
@@ -564,7 +565,7 @@ async def start(client, message):
                 video=file_id,
                 caption=f_caption,
                 video_cover=cover,
-                protect_content=not is_premium,
+                protect_content=protect_content,
                 reply_markup=InlineKeyboardMarkup(btn)
             )
         else:
@@ -572,7 +573,7 @@ async def start(client, message):
                 chat_id=message.from_user.id,
                 file_id=file_id,
                 caption=f_caption,
-                protect_content=not is_premium,
+                protect_content=protect_content,
                 reply_markup=InlineKeyboardMarkup(btn)
             )
         
