@@ -322,43 +322,42 @@ async def start(client, message):
         user_id = message.from_user.id
         is_premium = await db.has_premium_access(user_id)
 
-        # Prime users bypass force-subscription checks; free users must pass them.
-        if not is_premium:
-            try:
-                settings = await get_settings(grp_id)
-                req_channel_ids = {int(ch) for ch in AUTH_REQ_CHANNELS}
-                configured_fsub = (settings.get('fsub', []) if settings else []) + AUTH_CHANNELS
-                fsub_channels = [
-                    ch for ch in dict.fromkeys(configured_fsub)
+        # Force-subscription is required for ALL users, including Prime users.
+        try:
+            settings = await get_settings(grp_id)
+            req_channel_ids = {int(ch) for ch in AUTH_REQ_CHANNELS}
+            configured_fsub = (settings.get('fsub', []) if settings else []) + AUTH_CHANNELS
+            fsub_channels = [
+                ch for ch in dict.fromkeys(configured_fsub)
                     if int(ch) not in req_channel_ids
                 ]
-                btn = []
-                if fsub_channels:
-                    btn += await is_subscribed(client, user_id, fsub_channels)
-                if AUTH_REQ_CHANNELS:
-                    btn += await is_req_subscribed(client, user_id, AUTH_REQ_CHANNELS)
+            btn = []
+            if fsub_channels:
+                btn += await is_subscribed(client, user_id, fsub_channels)
+            if AUTH_REQ_CHANNELS:
+                btn += await is_req_subscribed(client, user_id, AUTH_REQ_CHANNELS)
 
-                if btn:
-                    if len(message.command) > 1 and "_" in message.command[1]:
-                        kk, original_file_id = message.command[1].split("_", 1)
-                        btn.append([
-                            InlineKeyboardButton("♻️ ᴛʀʏ ᴀɢᴀɪɴ ♻️", callback_data=f"checksub#{kk}#{original_file_id}")
+            if btn:
+                if len(message.command) > 1 and "_" in message.command[1]:
+                    kk, original_file_id = message.command[1].split("_", 1)
+                    btn.append([
+                        InlineKeyboardButton("♻️ ᴛʀʏ ᴀɢᴀɪɴ ♻️", callback_data=f"checksub#{kk}#{original_file_id}")
                         ])
-                    await message.reply_photo(
-                        photo=random.choice(FSUB_PICS) if FSUB_PICS else "https://graph.org/file/7478ff3eac37f4329c3d8.jpg",
-                        caption=script.FORCESUB_TXT.format(message.from_user.mention),
-                        reply_markup=InlineKeyboardMarkup(btn),
-                        parse_mode=enums.ParseMode.HTML
+                await message.reply_photo(
+                    photo=random.choice(FSUB_PICS) if FSUB_PICS else "https://graph.org/file/7478ff3eac37f4329c3d8.jpg",
+                    caption=script.FORCESUB_TXT.format(message.from_user.mention),
+                    reply_markup=InlineKeyboardMarkup(btn),
+                    parse_mode=enums.ParseMode.HTML
                     )
-                    file_details_task.cancel()
-                    return
-            except Exception as e:
-                logger.exception("Force-subscription verification failed; blocking free file delivery: %s", e)
-                file_details_task.cancel()
-                await message.reply_text(
-                    "⚠️ Channel membership check abhi complete nahi ho paaya. Kripya thodi der baad dobara Try Again karein."
-                )
+            file_details_task.cancel()
                 return
+        except Exception as e:
+            logger.exception("Force-subscription verification failed; blocking free file delivery: %s", e)
+                file_details_task.cancel()
+            await message.reply_text(
+                "⚠️ Channel membership check abhi complete nahi ho paaya. Kripya thodi der baad dobara Try Again karein."
+            )
+            return
 
         protect_content = await db.get_bot_setting(temp.ME, "protect_content", PROTECT_CONTENT)
         daily_file_count = 0
