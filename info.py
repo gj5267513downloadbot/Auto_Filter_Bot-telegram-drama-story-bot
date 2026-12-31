@@ -225,7 +225,7 @@ THREE_VERIFY_GAP = int(environ.get('THREE_VERIFY_GAP', "54000"))   # 15 hours
 # ==============================================================================
 # 8. PREMIUM PLANS & PAYMENT CONFIGURATION
 # ==============================================================================
-QR_CODE = environ.get('Request To QR_CODE', 'https://t.me/+xhlBo2L61FZmMGQ1')
+QR_CODE = environ.get('Request To QR_CODE', 'https://t.me/ironMan6081?text=Hey%2C%0ABhai%20muje%20bot%20ka%20subscription%20Buy%20karna%20tha')
 OWNER_UPI_ID = environ.get('OWNER_UPI_ID', 'Dm To Admin ')
 
 # Stars / Premium Pricing Structure {Amount: "Duration"}
