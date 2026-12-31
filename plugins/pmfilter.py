@@ -80,37 +80,29 @@ async def give_filter(client, message):
         )
 
 
-@Client.on_message(filters.private & filters.text & filters.incoming & ~filters.regex(r"^/") & ~filters.regex(r"(https?://)?(t\.me|telegram\.me|telegram\.dog)/"))
+@Client.on_message(filters.private & filters.text & filters.incoming & ~filters.regex(r"^/") & ~filters.regex(r"(https?://)?(t\\.me|telegram\\.me|telegram\\.dog)/") & ~filters.user(ADMINS))
 async def pm_text(client, message):
-    bot_id = temp.ME
-    content = message.text
-    user = message.from_user.first_name
-    user_id = message.from_user.id
-    if EMOJI_MODE:
-        try:
-            asyncio.create_task(message.react(emoji=random.choice(REACTIONS), big=True))
-        except Exception:
-            asyncio.create_task(message.react(emoji="⚡️"))
-            pass
-    if content.startswith(("#")):
+    content = message.text or ""
+    if content.startswith("#"):
         return
-    try:
-        asyncio.create_task(mdb.update_top_messages(user_id, content))
-        pm_search = await db.pm_search_status(bot_id)
-        if pm_search:
-            await auto_filter(client, message)
-        else:
-            await message.reply_text(
-                text=script.PM_SEARCH_DISABLED_TXT.format(user),
-                reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("📝 ʀᴇǫᴜᴇsᴛ ʜᴇʀᴇ ", url=GRP_LNK)]])
-            )
-            await client.send_message(
-                chat_id=LOG_CHANNEL,
-                text=script.PM_LOG_TXT.format(user, user_id, content)
-            )
-    except Exception:
-        pass
+    await message.reply_text(
+        "🔎 <b>Bot par movie/file search ab available nahi hai.</b>\n\n"
+        "Movie aur series updates ke liye hamare main channel par visit karein.",
+        reply_markup=InlineKeyboardMarkup([[
+            InlineKeyboardButton("✧ JOIN MAIN CHANNEL ✧", url="https://t.me/KukuTvShowStoryTvShowQuickTV")
+        ]])
+    )
 
+
+@Client.on_message(filters.private & filters.media & filters.incoming & ~filters.user(ADMINS))
+async def pm_media_request(client, message):
+    await message.reply_text(
+        "📢 <b>File requests yahan process nahi hoti.</b>\n\n"
+        "Movie aur series updates ke liye hamare main channel par visit karein.",
+        reply_markup=InlineKeyboardMarkup([[
+            InlineKeyboardButton("✧ JOIN MAIN CHANNEL ✧", url="https://t.me/KukuTvShowStoryTvShowQuickTV")
+        ]])
+    )
 
 @Client.on_callback_query(filters.regex(r"^reffff"))
 async def refercall(client, query):
