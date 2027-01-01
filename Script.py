@@ -269,7 +269,7 @@ Mᴇꜱꜱᴀɢᴇ : <b>{}</b>"""
     CAPTION = """<b><a href="https://t.me/KukuTvShowStoryTvShowQuickTV">{title}</a></b>\n\n<b>⚜️ Powered By : <a href="https://t.me/FilmsChor">[ FilmsChor ]</a></b>"""
 
     
-    MOVIE_UPDATE_NOTIFY_TXT = """🎬 <b>{title}</b>
+    MOVIE_UPDATE_NOTIFY_TXT = """🎬 <b>{filename}</b>
 
 📺 𝗪𝗮𝘁𝗰𝗵 𝗡𝗼𝘄 𝗙𝗼𝗿 𝗙𝗿𝗲𝗲!
 ━━━━━━━━━━━━━━━━━━━
