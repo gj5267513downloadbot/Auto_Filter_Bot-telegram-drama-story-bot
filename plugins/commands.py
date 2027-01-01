@@ -418,7 +418,7 @@ async def start(client, message):
                     DREAMX_CAPTION = settings.get('caption', CUSTOM_FILE_CAPTION)
                     if DREAMX_CAPTION:
                         try:
-                            f_caption=DREAMX_CAPTION.format(file_name= '' if title is None else title, file_size='' if size is None else size, file_caption='' if f_caption is None else f_caption)
+                            f_caption=DREAMX_CAPTION.format(title='' if title is None else title, file_name='' if title is None else title, file_size='' if size is None else size, file_caption='' if f_caption is None else f_caption)
                         except Exception as e:
                             logger.warning("Failed to format caption: %s", e)
                             f_caption = clean_filename(files1.file_name)
@@ -498,7 +498,7 @@ async def start(client, message):
                 DREAMX_CAPTION = settings.get('caption', CUSTOM_FILE_CAPTION)
                 if DREAMX_CAPTION:
                     try:
-                        f_caption=DREAMX_CAPTION.format(file_name= '' if title is None else title, file_size='' if size is None else size, file_caption='')
+                        f_caption=DREAMX_CAPTION.format(title='' if title is None else title, file_name='' if title is None else title, file_size='' if size is None else size, file_caption='')
                     except Exception as e:
                         logger.warning("Failed to format caption: %s", e)
                         f_caption = f"<code>{title}</code>"
@@ -526,7 +526,7 @@ async def start(client, message):
         DREAMX_CAPTION = settings.get('caption', CUSTOM_FILE_CAPTION)
         if DREAMX_CAPTION:
             try:
-                f_caption=DREAMX_CAPTION.format(file_name= '' if title is None else title, file_size='' if size is None else size, file_caption='' if f_caption is None else f_caption)
+                f_caption=DREAMX_CAPTION.format(title='' if title is None else title, file_name='' if title is None else title, file_size='' if size is None else size, file_caption='' if f_caption is None else f_caption)
             except Exception as e:
                 logger.warning("Failed to format caption: %s", e)
                 f_caption = clean_filename(files.file_name)
